@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #003366; /* Lighter Navy */
+        --secondary-color: #6699CC; /* Muted Sky Blue for accents */
+    --background-color: #f4f7f6; /* Light Grayish Background */
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --header-text: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: var(--primary-color);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-weight: 700;
+    font-size: 1.5em;
+    color: var(--header-text);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav li {
+    margin: 0 15px;
+}
+
+nav a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 5px 10px; /* Reduced padding */
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+main {
+    padding-top: 20px;
+}
+
+/* Card-based sections */
+main section {
+    background: var(--card-bg);
+    margin-bottom: 20px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    opacity: 0;
+    transform: translateY(-50px); /* Start slightly above */
+    animation: fallFromTop 0.6s ease-out forwards;
+}
+
+/* Keyframes for fallFromTop animation */
+@keyframes fallFromTop {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered animation delays */
+#profile { animation-delay: 0.1s; }
+#about { animation-delay: 0.2s; }
+#portfolio { animation-delay: 0.3s; }
+#skills { animation-delay: 0.4s; }
+#education { animation-delay: 0.5s; }
+#experience { animation-delay: 0.6s; }
+#contact { animation-delay: 0.7s; }
+
+main h2 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+#about h2,
+#skills h2,
+#education h2,
+#achievements h2,
+#contact h2,
+#languages h2,
+#hobbies h2,
+#portfolio h2 {
+    text-align: center; /* Centered specific section titles, including portfolio */
+}
+
+/* Profile Section */
+.profile-header {
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items horizontally */
+    text-align: center; /* Center text within profile info */
+    flex-wrap: wrap;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    object-fit: cover;
+    margin-bottom: 20px; /* Add margin below image */
+    background-color: #bdc3c7;
+}
+
+.profile-info h1 {
+    font-size: 2em;
+    font-weight: 700;
+    color: #333;
+}
+
+.profile-info p {
+    font-size: 1.1em;
+    color: #555;
+}
+
+/* About Section */
+#about p {
+    line-height: 1.8;
+    color: #555;
+    text-align: justify; /* Justify text for better readability */
+}
+
+/* Contact and Personal Info */
+.contact-personal-info-list ul {
+    list-style: none;
+    text-align: left; /* Make the combined list left-aligned */
+}
+
+.contact-personal-info-list li {
+    margin-bottom: 10px;
+}
+
+.contact-personal-info-list strong {
+    display: inline-block; /* Change to inline-block to keep strong on same line */
+    width: 120px; /* Give some width for alignment */
+    margin-right: 5px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* Education */
+.item {
+    margin-bottom: 20px;
+    /* Removed text-align: center; from here */
+}
+
+#education .item {
+    text-align: center; /* Apply text-align: center only to education items */
+}
+
+.item h4 {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.item p {
+    color: #555;
+}
+
+/* Skills */
+.skills-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center; /* Center skill bubbles */
+}
+
+.skills-list li {
+    background: #e0e0e0;
+    color: #333;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.skills-list li:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Projects & Achievements */
+.project-item, .experience-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.project-img {
+    width: 200px;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.experience-img {
+    width: 400px;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.experience-img-small {
+    width: 150px;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.project-description, .experience-description {
+    flex: 1;
+}
+
+.project-description h4,
+.project-description p {
+    margin-top: 0;
+    color: black; /* Changed to black */
+    text-align: justify; /* Ensure project descriptions are justified */
+}
+
+.project-description h4,
+.experience-description h4 {
+    margin-top: 0;
+    color: #2C3E50; /* Darker, muted blue */
+}
+
+/* Specific style for centered experience item */
+.experience-item-centered {
+    flex-direction: column;
+    align-items: center; /* Centers the image and description block */
+}
+
+.experience-item-centered .experience-img,
+.experience-item-centered .experience-img-small {
+    margin-right: 0; /* Remove right margin when stacked vertically */
+    margin-bottom: 15px; /* Add bottom margin to separate image from text */
+}
+
+.experience-item-centered .experience-description {
+    text-align: center; /* Center the description block itself */
+}
+
+.experience-item-centered .experience-description h4,
+.experience-item-centered .experience-description p {
+    text-align: center; /* Center the text inside description */
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-img {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    header .logo {
+        margin-bottom: 10px;
+    }
+
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    nav li {
+        margin: 10px 0;
+        width: 100%;
+        text-align: center;
+    }
+    nav a {
+        display: block;
+    }
+    .project-item, .experience-item {
+        flex-direction: column;
+    }
+    .project-img, .experience-img {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
